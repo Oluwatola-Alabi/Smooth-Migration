@@ -26,10 +26,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/travel-forms', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const validatedData = insertTravelFormSchema.parse({
+      
+      // Convert string date to Date object
+      const formData = {
         ...req.body,
         userId,
-      });
+        departureDate: req.body.departureDate ? new Date(req.body.departureDate) : null,
+      };
+      
+      const validatedData = insertTravelFormSchema.parse(formData);
 
       const travelForm = await storage.createTravelForm(validatedData);
       
