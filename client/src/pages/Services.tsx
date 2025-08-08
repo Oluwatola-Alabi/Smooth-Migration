@@ -94,8 +94,8 @@ export default function Services() {
   const filteredServices = MOCK_SERVICES.filter(service => {
     const matchesSearch = service.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          service.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = !selectedCategory || service.category === selectedCategory;
-    const matchesCountry = !selectedCountry || service.country === selectedCountry || service.country === "International";
+    const matchesCategory = !selectedCategory || selectedCategory === "all" || service.category === selectedCategory;
+    const matchesCountry = !selectedCountry || selectedCountry === "all" || service.country === selectedCountry || service.country === "International";
     
     return matchesSearch && matchesCategory && matchesCountry;
   });
@@ -158,7 +158,7 @@ export default function Services() {
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="all">All Categories</SelectItem>
                   {categories.map(category => (
                     <SelectItem key={category} value={category}>
                       {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -172,7 +172,7 @@ export default function Services() {
                   <SelectValue placeholder="All Countries" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Countries</SelectItem>
+                  <SelectItem value="all">All Countries</SelectItem>
                   {countries.map(country => (
                     <SelectItem key={country} value={country}>
                       {country}
@@ -205,8 +205,8 @@ export default function Services() {
                 variant="outline" 
                 onClick={() => {
                   setSearchTerm("");
-                  setSelectedCategory("");
-                  setSelectedCountry("");
+                  setSelectedCategory("all");
+                  setSelectedCountry("all");
                 }}
               >
                 Clear Filters

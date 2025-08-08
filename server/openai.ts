@@ -2,8 +2,12 @@ import OpenAI from "openai";
 import type { TravelForm, InsertTask } from "@shared/schema";
 import { addDays, subDays, format } from "date-fns";
 
+if (!process.env.OPENAI_API_KEY) {
+  throw new Error("OPENAI_API_KEY is required");
+}
+
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key" 
+  apiKey: process.env.OPENAI_API_KEY
 });
 
 // Pre-defined task templates based on the checklist data

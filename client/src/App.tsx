@@ -12,6 +12,9 @@ import Checklist from "@/pages/Checklist";
 import Timeline from "@/pages/Timeline";
 import Services from "@/pages/Services";
 import AIAssistant from "@/pages/AIAssistant";
+import Profile from "@/pages/Profile";
+import Notifications from "@/pages/Notifications";
+import Help from "@/pages/Help";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -28,6 +31,9 @@ function Router() {
           <Route path="/timeline" component={Timeline} />
           <Route path="/services" component={Services} />
           <Route path="/ai-assistant" component={AIAssistant} />
+          <Route path="/profile" component={Profile} />
+          <Route path="/notifications" component={Notifications} />
+          <Route path="/help" component={Help} />
         </>
       )}
       <Route component={NotFound} />
